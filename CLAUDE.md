@@ -26,11 +26,11 @@ Muhit o'zgaruvchisi o'zgartirilsa, u faqat **keyingi deploy**dan keyin kuchga ki
 
 Vercel tokeni Claude Code'ning `Xusayin-Detailing` bulut muhitida saqlangan (api.vercel.com uchun) va tarmoq proksisi orqali qo'shiladi: `VERCEL_TOKEN` o'rniga istalgan soxta qiymat bering (masalan `VERCEL_TOKEN=dummyproxyinjected0000000`), proksi uni haqiqiysiga almashtiradi. Tokenni hech qachon chatda so'ramang va faylga yozmang. `VERCEL_TELEMETRY_DISABLED=1` qo'ying.
 
-Sessiyadan `*.vercel.app` manzillari odatda ochilmaydi (tarmoq siyosati) — deploy natijasini build logidagi `[setup]` qatorlaridan tekshiring.
+`Xusayin-Detailing` muhitida faqat `xusayin-detailing.vercel.app` ochiq (boshqa `*.vercel.app` manzillari tarmoq siyosati bilan yopiq): `/api/health` ni shu yerdan tekshirish mumkin. Production bazasiga sinov ma'lumotlarini yozmang — `npm test` faqat lokal server uchun.
 
 - `vercel.json` da `"framework": "nextjs"` qat'iy belgilangan: CLI orqali yaratilgan loyihada preset «Other» bo'lib qoladi.
 - `.vercelignore` — lokal fayllar (`.data`, skrinshotlar va h.k.) Vercel'ga yuklanmaydi.
-- Baza (Neon, Frankfurt, bepul tarif): `npx vercel integration add neon --billing-plan free_v3 --meta region=fra1 --meta auth=false -e production --no-env-pull --token "$VERCEL_TOKEN"`. Bundan oldin jamoada Neon shartlari qabul qilingan bo'lishi kerak (`vercel integration accept-terms neon`) — buni faqat egasining roziligi bilan qiling.
+- Baza: Neon resursi `xusayin-db` (Frankfurt, bepul tarif), Production'ga ulangan (2026-12-14). Qayta yaratish kerak bo'lsa: `npx vercel integration add neon --billing-plan free_v3 --meta region=fra1 --meta auth=false -e production --no-env-pull --token "$VERCEL_TOKEN"`. Bundan oldin jamoada Neon shartlari qabul qilingan bo'lishi kerak (`vercel integration accept-terms neon`) — buni faqat egasining roziligi bilan qiling.
 
 ### Muhit o'zgaruvchilari (Vercel → Project → Settings → Environment Variables, Production)
 
