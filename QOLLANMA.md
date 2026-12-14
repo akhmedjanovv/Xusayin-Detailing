@@ -12,16 +12,21 @@ Ilova joylashtirilganda bot **o'zi sozlanadi**: chat pastidagi «Yozilish» tugm
 
 ### 1.1. Bot tokenini Vercel'ga qo'shish
 
-1. Kompyuter yoki telefonda **vercel.com** saytiga kiring (ro'yxatdan o'tgan akkauntingiz bilan).
-2. **xusayin-detailing** loyihasini oching.
-3. Yuqoridagi menyudan **Settings** → chap tomonda **Environment Variables** ni bosing.
-4. **Key** maydoniga: `BOT_TOKEN`
-5. **Value** maydoniga: @BotFather bergan tokenni qo'ying (`1234567890:AAH...` ko'rinishida).
-6. **Environments** dan faqat **Production** belgilangan bo'lsin.
+1. Bu havolani oching (Vercel akkauntingiz bilan kiring):
+   **https://vercel.com/fatih-f2dc/xusayin-detailing/settings/environment-variables**
+   Havola ochilmasa: **vercel.com** → **xusayin-detailing** loyihasi → yuqorida **Settings** → chapda **Environment Variables**.
+2. **Add Environment Variable** (yoki **Add New**) tugmasini bosing.
+3. **Key** maydoniga yozing: `BOT_TOKEN`
+4. **Value** maydoniga @BotFather bergan tokenni qo'ying. U `1234567890:AAH...` ko'rinishida bo'ladi. Boshida va oxirida bo'sh joy qolmasin.
+5. **Environments** bo'limida faqat **Production** belgilangan bo'lsin.
+6. **Sensitive** tugmasi bo'lsa, uni yoqing: token yashirin saqlanadi.
 7. **Save** tugmasini bosing.
-8. Menga «tokenni qo'shdim» deb yozing — ilovani qayta joylashtiraman va bot shu zahoti ishlay boshlaydi.
+8. Menga «tokenni qo'shdim» deb yozing. Ilovani qayta joylashtiraman va bot shu zahoti ishlay boshlaydi.
+   O'zingiz ham qila olasiz: loyihada **Deployments** → eng yuqoridagi deploy yonidagi **⋯** → **Redeploy** → **Redeploy**.
 
 > ⚠️ Tokenni hech kimga yubormang va chatga yozmang. Uni faqat Vercel'ga qo'yasiz.
+>
+> Yangi sozlama faqat **qayta joylashtirilgandan** (Redeploy) keyin kuchga kiradi.
 
 ### 1.2. Tekshirish
 

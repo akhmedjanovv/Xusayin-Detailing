@@ -1,0 +1,7 @@
+# Vercel'ga yuklanmaydigan fayllar (standart ro'yxatga qo'shimcha)
+.data
+.env
+.env*.local
+screenshots
+test-results
+*.tsbuildinfo

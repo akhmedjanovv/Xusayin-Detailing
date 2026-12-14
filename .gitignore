@@ -18,3 +18,5 @@ next-env.d.ts
 npm-debug.log*
 /test-results/
 /screenshots/
+.env*
+!.env.example
