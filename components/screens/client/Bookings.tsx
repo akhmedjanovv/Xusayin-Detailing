@@ -10,7 +10,7 @@ import { Page, useMainButton, useNav } from '@/components/nav';
 import { BookingCard, DepositBadge, TimePicker, Timeline, tgLink, useCountdown, useDayLen } from '@/components/shared';
 import { Button, Empty, IconButton, Skeleton, cx } from '@/components/ui/base';
 import { Segmented, Stars, StarsInput, Textarea } from '@/components/ui/form';
-import { CarSilhouette } from '@/components/ui/icons';
+import { CarPhoto } from '@/components/ui/car';
 import { Lightbox, confirmDialog, toast } from '@/components/ui/overlay';
 import { api, errMsg, refresh, useApi } from '@/lib/client/api';
 import { callPhone, haptic, openLink } from '@/lib/client/tg';
@@ -239,7 +239,7 @@ export function BookingScreen({ params }: { params: { id: number; fresh?: boolea
       {/* Mashina va xizmatlar */}
       <div className="card mt-3 p-4">
         <div className="flex items-center gap-3 border-b border-line pb-3.5">
-          <CarSilhouette kind={b.carClass} className="h-6 w-14 text-accent" />
+          <CarPhoto model={b.carModel} carClass={b.carClass} className="h-9 w-[72px]" />
           <div className="min-w-0">
             <div className="truncate text-[15px] font-bold">{b.carModel}</div>
             <div className="text-[12.5px] text-muted">

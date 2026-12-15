@@ -6,7 +6,8 @@ import { Page, useMainButton, useNav } from '@/components/nav';
 import { imgUrl, priceOf, useDayLen } from '@/components/shared';
 import { Badge, Card, Empty, cx } from '@/components/ui/base';
 import { Segmented } from '@/components/ui/form';
-import { CarSilhouette, CategoryIcon } from '@/components/ui/icons';
+import { CategoryIcon } from '@/components/ui/icons';
+import { CarPhoto } from '@/components/ui/car';
 import { haptic } from '@/lib/client/tg';
 import { fmtMoney } from '@/lib/shared/money';
 import { fmtDuration } from '@/lib/shared/time';
@@ -190,7 +191,7 @@ export function ServiceScreen({ params }: { params: { id: number } }) {
                 }}
                 className={cx('tap flex w-full items-center gap-3 px-4 py-3 text-left transition-colors', on && 'bg-accent/8')}
               >
-                <CarSilhouette kind={c.key} className={cx('h-6 w-14 shrink-0', on ? 'text-accent' : 'text-faint')} />
+                <CarPhoto carClass={c.key} className={cx('h-7 w-14 transition-opacity', !on && 'opacity-70')} />
                 <div className="min-w-0 flex-1">
                   <div className="text-[15px] font-semibold">{c.name}</div>
                   <div className="truncate text-[12px] text-faint">{c.hint}</div>

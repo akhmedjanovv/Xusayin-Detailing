@@ -58,7 +58,7 @@ Bu bot profilida katta «Ochish» tugmasini chiqaradi va ilovani havola orqali u
    - **Zakalat uchun karta** — karta raqami, karta egasining ismi, bank. Karta kiritilmaguncha mijozlardan zakalat so'ralmaydi.
    - **Ish vaqti** — har bir kun uchun ochilish/yopilish vaqti, dam olish kunlari, bir vaqtda nechta mashina qabul qilinadi.
 4. **Xizmat va narxlar** bo'limini oching. Ilovada namunaviy xizmatlar va narxlar bor — **ularni albatta tekshirib, o'z narxlaringizga o'zgartiring**:
-   - xizmatni bosing → har bir mashina turi uchun narx (Sedan, Krossover, Jip/SUV, Miniven) va ish davomiyligini kiriting → **Saqlash**.
+   - xizmatni bosing → har bir mashina turi uchun narx (Sedan va Krossover) va ish davomiyligini kiriting → **Saqlash**.
    - Keraksiz xizmatni o'chirish yoki yangisini qo'shish mumkin (pastdagi tugma).
 5. **Portfolio** — eng yaxshi ishlaringizning «oldin / keyin» suratlarini qo'shing. Mijozlar ularni «Ishlar» bo'limida ko'radi.
 
@@ -177,6 +177,28 @@ Sarlavha yonidagi o'ng yuqori tugma → **Bo'limlar**: yangi bo'lim qo'shish (no
 - **Amaliyotlar** — barcha kirim va chiqimlar kunma-kun. Xizmat qatorini bossangiz — o'sha yozuv ochiladi.
 
 Tepada **Oy** yoki **Yil** ni tanlang, ‹ › bilan oldingi davrlarga o'ting. Davr nomini bossangiz — joriy oy (yoki yil)ga qaytadi.
+
+---
+
+## 9-qism. Mashina turlari va rasmlari
+
+### Ikki xil tur: Sedan va Krossover
+
+Narx mashina turiga qarab hisoblanadi. Turlar ikkita: **Sedan** va **Krossover**. Katta jiplar (Tahoe, Land Cruiser) va minivenlar (Damas, Carnival) ham **Krossover** narxida hisoblanadi.
+
+Oldin «Jip / SUV» yoki «Miniven» tanlangan eski yozuvlar va saqlangan mashinalar avtomatik **Krossover** ga o'tkazilgan, ularning alohida narxlari o'chirilgan. **Boshqaruv** → **Xizmat va narxlar** da har bir xizmatning Krossover narxini bir marta tekshirib chiqing.
+
+### Haqiqiy mashina rasmlari
+
+Mijoz mashina modelini yozganda (masalan «Cobalt», «кобальт», «Gentra», «Tracker 2») ilova shu mashinaning **haqiqiy rasmini** ko'rsatadi va turini o'zi tanlaydi. O'zbekistonda ko'p uchraydigan 120 ga yaqin model uchun rasm bor. Rasm quyidagi joylarda chiqadi:
+
+- yozilishda: model tanlanganda, «Xizmatlar» qadamida (tepadagi mashina qatori) va oxirgi «Tekshirib oling» sahifasida;
+- «Yozuvlarim» va admin paneldagi yozuv sahifasida;
+- «Profil» → **Mashinalarim** ro'yxatida.
+
+Ro'yxatda yo'q model yozilsa, tanlangan turning namunaviy rasmi chiqadi: Sedan uchun Cobalt, Krossover uchun Tracker 2.
+
+Rasmlar Wikimedia Commons'dagi erkin litsenziyali fotolardan olingan. Ulardan foydalanish sharti — mualliflarni ko'rsatish. Mualliflar ro'yxati **Profil** sahifasining pastidagi **«Rasmlar manbalari»** havolasida turadi, uni olib tashlamang. Yangi model rasmini qo'shish kerak bo'lsa, menga yozing.
 
 ---
 

@@ -275,7 +275,7 @@ console.log('\n10) Webhook messages');
 
 console.log('\n11) Admin create booking + settings + stats');
 {
-  const s4 = await slotAhead([svc.id, svc2.id], 'suv', 2);
+  const s4 = await slotAhead([svc.id, svc2.id], 'crossover', 2);
   r = await call('POST', '/admin/bookings', {
     as: OWNER,
     body: {
@@ -289,18 +289,21 @@ console.log('\n11) Admin create booking + settings + stats');
     },
   });
   ok(r.status === 200 && ['confirmed', 'pending'].includes(r.data.status), `admin booking (${r.data.status})`, r.data);
+  ok(r.data.carClass === 'crossover', `legacy class 'suv' → crossover (${r.data.carClass})`);
   r = await call('GET', '/admin/settings', { as: OWNER });
   const st = r.data;
   ok(r.status === 200 && st.deposit, 'get settings', r.data);
+  ok(st.carClasses.map((c) => c.key).join(',') === 'sedan,crossover', `only two car classes (${st.carClasses.map((c) => c.key)})`);
   st.deposit.min = 70000;
   // open hold first
   {
-    const sx = await slotAhead([svc.id], 'minivan', 5);
+    const sx = await slotAhead([svc.id], 'crossover', 5);
     const hx = await call('POST', '/bookings', {
       as: 5005,
       body: { serviceIds: [svc.id], car: { carClass: 'minivan', model: 'Damas' }, date: sx.date, time: sx.time, name: 'Hold', phone: '+998901119999' },
     });
     ok(hx.data.status === 'awaiting_payment', 'hold created');
+    ok(hx.data.carClass === 'crossover', `legacy class 'minivan' → crossover (${hx.data.carClass})`);
     const st2 = structuredClone(st);
     st2.deposit.enabled = false;
     let y = await call('PUT', '/admin/settings', { as: OWNER, body: st2 });

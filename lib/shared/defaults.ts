@@ -47,9 +47,7 @@ export const DEFAULT_SETTINGS: Settings = {
   },
   carClasses: [
     { key: 'sedan', name: 'Sedan', hint: 'Cobalt, Gentra, Malibu, Onix, K5' },
-    { key: 'crossover', name: 'Krossover', hint: 'Tracker, Equinox, Tucson, BYD Song' },
-    { key: 'suv', name: 'Jip / SUV', hint: 'Tahoe, Land Cruiser, Lexus LX, X7' },
-    { key: 'minivan', name: 'Miniven', hint: 'Carnival, Staria, Alphard, Damas' },
+    { key: 'crossover', name: 'Krossover', hint: 'Tracker, Equinox, Tucson, Tahoe' },
   ],
   categories: [
     { key: 'wash', name: 'Yuvish', icon: 'droplets' },
@@ -80,6 +78,9 @@ function isObj(v: unknown): v is Record<string, unknown> {
 export function mergeSettings(stored: unknown, base: Settings = DEFAULT_SETTINGS): Settings {
   const out = deepMerge(base as unknown as Record<string, unknown>, isObj(stored) ? stored : {});
   const s = out as unknown as Settings;
+  // Mashina turlari faqat ikkita (sedan, krossover); eski «Jip/SUV» va «Miniven» olib tashlangan.
+  // Nom/izohni tahrirlash oynasi yo'q: bazadagi eski nusxa emas, doim joriy standart qiymatlar.
+  s.carClasses = base.carClasses.map((d) => ({ ...d }));
   // Hafta kunlari doim 7 ta bo'lsin
   const days = Array.isArray(s.schedule.days) ? s.schedule.days : [];
   s.schedule.days = Array.from({ length: 7 }, (_, i) => ({ ...DEFAULT_SETTINGS.schedule.days[i], ...(days[i] || {}) }));

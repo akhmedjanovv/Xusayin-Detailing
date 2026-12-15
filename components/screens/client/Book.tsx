@@ -7,7 +7,8 @@ import { Page, useBackHandler, useMainButton, useNav } from '@/components/nav';
 import { ClassPicker, TimePicker, priceOf, useDayLen } from '@/components/shared';
 import { Badge, Button, cx } from '@/components/ui/base';
 import { Field, Input, PhoneInput, Textarea } from '@/components/ui/form';
-import { CarSilhouette, CategoryIcon } from '@/components/ui/icons';
+import { CategoryIcon } from '@/components/ui/icons';
+import { CarPhoto } from '@/components/ui/car';
 import { toast } from '@/components/ui/overlay';
 import { ApiError, api, errMsg, refresh } from '@/lib/client/api';
 import { enableClosingConfirmation, haptic, inTelegram, requestContact, supports } from '@/lib/client/tg';
@@ -182,7 +183,7 @@ export default function BookScreen({ params }: { params: { serviceIds?: number[]
                 <div className="space-y-2.5">
                   {cars.map((c) => (
                     <OptionCard key={c.id} on={carSel === c.id} onClick={() => setCarSel(c.id)}>
-                      <CarSilhouette kind={c.carClass} className={cx('h-7 w-16 shrink-0', carSel === c.id ? 'text-accent' : 'text-faint')} />
+                      <CarPhoto model={c.model} carClass={c.carClass} eager className="h-9 w-[72px]" />
                       <div className="min-w-0 flex-1">
                         <div className="truncate text-[15px] font-bold">{c.model}</div>
                         <div className="text-[12.5px] text-muted">
@@ -193,10 +194,10 @@ export default function BookScreen({ params }: { params: { serviceIds?: number[]
                     </OptionCard>
                   ))}
                   <OptionCard on={carSel === 'new'} onClick={() => setCarSel('new')}>
-                    <div className="grid h-7 w-16 shrink-0 place-items-center text-accent">
+                    <div className="grid h-9 w-[72px] shrink-0 place-items-center text-accent">
                       <Plus className="size-5" />
                     </div>
-                    <div className="text-[15px] font-bold">Boshqa mashina</div>
+                    <div className="flex-1 text-[15px] font-bold">Boshqa mashina</div>
                   </OptionCard>
                 </div>
               )}
@@ -226,6 +227,7 @@ export default function BookScreen({ params }: { params: { serviceIds?: number[]
                   </Field>
                   <Field label="Mashina turi">
                     <ClassPicker
+                      model={model}
                       value={cls}
                       onChange={(c) => {
                         setCls(c);
@@ -245,7 +247,7 @@ export default function BookScreen({ params }: { params: { serviceIds?: number[]
           {step === 1 && (
             <div className="space-y-6">
               <div className="flex items-center gap-2.5 rounded-2xl bg-surface-2 px-3.5 py-2.5 hairline">
-                <CarSilhouette kind={car.carClass} className="h-5 w-12 text-accent" />
+                <CarPhoto model={car.model} carClass={car.carClass} eager className="h-9 w-[72px]" />
                 <div className="min-w-0 flex-1 truncate text-[13.5px] font-semibold">
                   {car.model} <span className="text-muted">· {clsName}</span>
                 </div>
@@ -378,7 +380,7 @@ export default function BookScreen({ params }: { params: { serviceIds?: number[]
 
               <SummaryCard title="Mashina" onEdit={() => go(0)}>
                 <div className="flex items-center gap-3">
-                  <CarSilhouette kind={car.carClass} className="h-6 w-14 text-accent" />
+                  <CarPhoto model={car.model} carClass={car.carClass} className="h-9 w-[72px]" />
                   <div>
                     <div className="text-[15px] font-bold">{car.model}</div>
                     <div className="text-[12.5px] text-muted">
@@ -490,8 +492,9 @@ function ModelSuggest({ query, onPick }: { query: string; onPick: (m: string) =>
         <button
           key={m}
           onClick={() => onPick(m)}
-          className="tap h-8 shrink-0 rounded-full bg-surface-2 px-3 text-[13px] font-semibold text-muted hairline"
+          className="tap flex h-9 shrink-0 items-center gap-1.5 rounded-full bg-surface-2 pl-1.5 pr-3 text-[13px] font-semibold text-muted hairline"
         >
+          <CarPhoto model={m} className="h-5 w-10 drop-shadow-none" />
           {m}
         </button>
       ))}

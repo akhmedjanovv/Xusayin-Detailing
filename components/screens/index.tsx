@@ -43,6 +43,7 @@ export const SCREENS: Record<string, Screen> = {
   review: ReviewScreen,
   reviews: ReviewsScreen as Screen,
   profile: ProfileScreen as Screen,
+  'photo-credits': lazy(() => import('./client/PhotoCredits').then((m) => m.default)),
 
   'a-bookings': lazy(() => adminBookings().then((m) => m.AdminBookings)),
   'a-booking': lazy(() => adminBookings().then((m) => m.AdminBooking)),

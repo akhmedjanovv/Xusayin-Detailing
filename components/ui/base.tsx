@@ -169,6 +169,7 @@ export function SectionTitle({ children, action, onAction, className }: { childr
 
 export function Row({
   icon,
+  media,
   title,
   subtitle,
   right,
@@ -178,6 +179,8 @@ export function Row({
   danger,
 }: {
   icon?: ReactNode;
+  /** Belgi o'rniga kengroq tasvir (masalan, mashina rasmi) — fonsiz */
+  media?: ReactNode;
   title: ReactNode;
   subtitle?: ReactNode;
   right?: ReactNode;
@@ -188,7 +191,8 @@ export function Row({
 }) {
   const inner = (
     <>
-      {icon && (
+      {media}
+      {icon && !media && (
         <div className={cx('grid size-10 shrink-0 place-items-center rounded-xl', danger ? 'bg-danger/12 text-danger' : 'bg-surface-3 text-accent')}>
           {icon}
         </div>

@@ -121,11 +121,11 @@ export async function seedIfEmpty(q: Querier) {
   if (!cnt[0] || cnt[0].c === 0) {
     let sort = 0;
     for (const s of SAMPLE_SERVICES) {
-      const [sedan, crossover, suv, minivan] = s.prices;
+      const [sedan, crossover] = s.prices;
       await q.query(
         `INSERT INTO services (category, name, short, description, duration_min, prices, popular, sort)
          VALUES ($1, $2, $3, $4, $5, $6::jsonb, $7, $8)`,
-        [s.category, s.name, s.short, s.description, s.durationMin, JSON.stringify({ sedan, crossover, suv, minivan }), !!s.popular, sort++],
+        [s.category, s.name, s.short, s.description, s.durationMin, JSON.stringify({ sedan, crossover }), !!s.popular, sort++],
       );
     }
   }

@@ -5,6 +5,7 @@ import { addDays, isValidDateStr, isValidTimeStr, localDateStr, MINUTE, todayStr
 import { availability, checkSlot, computeBlocks } from '../shared/schedule';
 import { cancelInfo, depositActive, depositBounds } from '../shared/policy';
 import { isValidPhone, normalizePhone, fmtPlate } from '../shared/phone';
+import { normalizeClass } from '../shared/cars';
 import { one, q, tx, type Querier, type Row } from './db';
 import { bad, conflict, forbidden, notFound, str, int } from './http';
 import { getSettings } from './settings';
@@ -15,7 +16,6 @@ import { esc } from './http';
 import { fmtMoney } from '../shared/money';
 import { fmtDate, localTimeStr } from '../shared/time';
 
-const CLASSES: CarClassKey[] = ['sedan', 'crossover', 'suv', 'minivan'];
 const LOCK_KEY = 777001;
 
 export const BOOKING_COLS = `id, user_id, client_name, client_phone, car_model, car_class, car_plate, car_color, items, total,
@@ -148,8 +148,9 @@ export interface CreateInput {
 }
 
 function validateCreate(input: CreateInput) {
-  const carClass = input?.car?.carClass;
-  if (!CLASSES.includes(carClass)) throw bad('Mashina turini tanlang');
+  // Eski ilova versiyasidan «suv»/«minivan» kelsa — krossover
+  const carClass = normalizeClass(input?.car?.carClass);
+  if (!carClass) throw bad('Mashina turini tanlang');
   const model = str(input.car.model, 60);
   if (!model) throw bad('Mashina modelini kiriting');
   if (!isValidDateStr(input.date) || !isValidTimeStr(input.time)) throw bad("Sana yoki vaqt noto'g'ri");

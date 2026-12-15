@@ -119,7 +119,7 @@ export function AdminServices() {
 
 // ===================== Xizmatni tahrirlash =====================
 
-const EMPTY_PRICES: Prices = { sedan: 0, crossover: 0, suv: 0, minivan: 0 };
+const EMPTY_PRICES: Prices = { sedan: 0, crossover: 0 };
 
 export function AdminServiceEdit({ params }: { params: { id?: number } }) {
   const app = useApp();
@@ -274,7 +274,7 @@ export function AdminServiceEdit({ params }: { params: { id?: number } }) {
                 </div>
                 {i === 0 && prices.sedan > 0 && (
                   <button
-                    onClick={() => setPrices({ sedan: prices.sedan, crossover: prices.sedan, suv: prices.sedan, minivan: prices.sedan })}
+                    onClick={() => setPrices({ sedan: prices.sedan, crossover: prices.sedan })}
                     className="tap shrink-0 px-2 text-[11.5px] font-semibold text-accent"
                   >
                     Barchasiga

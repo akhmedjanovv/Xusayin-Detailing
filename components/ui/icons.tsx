@@ -63,12 +63,10 @@ export function Monogram({ size = 40, logoUrl }: { size?: number; logoUrl?: stri
   );
 }
 
-/** Mashina turi siluetlari (yon tomondan) */
+/** Mashina turi siluetlari (yon tomondan) — rasm yuklanmasa ko'rsatiladi */
 const SILHOUETTES: Record<string, string> = {
   sedan: 'M3 21.5 4.5 16.6c.4-1.2 1.4-2 2.7-2.2l9.6-1.6 7.6-5.6c1-.7 2.1-1.1 3.3-1.1h11.6c1.3 0 2.5.5 3.4 1.4l5.2 5.3 9 1.6c1.6.3 2.8 1.6 2.9 3.2l.2 3.9H3Z',
   crossover: 'M3 21.5 3.8 15c.2-1.3 1.2-2.3 2.5-2.5l9.3-1.4 6.8-6.3c.9-.8 2-1.3 3.2-1.3h17c1.2 0 2.3.5 3.1 1.3l6.1 6.3 7.4 1.4c1.5.3 2.6 1.5 2.7 3l.3 6H3Z',
-  suv: 'M3 21.5V13c0-1.4 1-2.6 2.4-2.9l8.1-1.4 4.6-5.9c.6-.8 1.5-1.3 2.5-1.3h28.3c1 0 1.9.4 2.5 1.2l5.1 6 5.5 1c1.5.3 2.5 1.6 2.5 3.1v8.7H3Z',
-  minivan: 'M3 21.5v-6.9c0-1.1.6-2.1 1.6-2.6l8.3-4.3 6.4-4.6c.6-.4 1.3-.6 2-.6H58c1.6 0 3 1.1 3.3 2.7l1.5 7.6.2 8.7H3Z',
 };
 
 export function CarSilhouette({ kind, className }: { kind: string; className?: string }) {

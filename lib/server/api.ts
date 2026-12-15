@@ -1,6 +1,7 @@
 // Barcha API so'rovlari shu yerda yo'naltiriladi: /api/...
 import { after } from 'next/server';
-import type { Bootstrap, CarClassKey, Role, Settings } from '../shared/types';
+import type { Bootstrap, Role, Settings } from '../shared/types';
+import { normalizeClass } from '../shared/cars';
 import { cancelInfo, depositActive } from '../shared/policy';
 import { isValidPhone, normalizePhone } from '../shared/phone';
 import { DbNotConfigured, dbKind, one, q } from './db';
@@ -158,7 +159,7 @@ add('GET', '/bootstrap', 'user', async ({ auth }) => {
 
 add('GET', '/availability', 'user', async ({ url, auth }) => {
   const services = (url.searchParams.get('services') || '').split(',').map(Number);
-  const cls = (url.searchParams.get('class') || 'sedan') as CarClassKey;
+  const cls = normalizeClass(url.searchParams.get('class')) || 'sedan';
   const exclude = int(url.searchParams.get('exclude'));
   if (exclude) {
     const b = await getBooking(exclude);

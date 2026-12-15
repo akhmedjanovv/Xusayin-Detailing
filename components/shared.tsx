@@ -13,7 +13,8 @@ import {
 import { workDayLength } from '@/lib/shared/defaults';
 import type { Booking, BookingStatus, CarClassKey, DayAvailability, DepositStatus, Service, Settings } from '@/lib/shared/types';
 import { Badge, Card, Empty, Skeleton, cx } from './ui/base';
-import { CarSilhouette } from './ui/icons';
+import { CarPhoto } from './ui/car';
+import { guessClass } from '@/lib/shared/cars';
 import { useApp } from './ctx';
 
 export const imgUrl = (id: string | null | undefined) => (id ? `/api/img/${id}` : null);
@@ -104,8 +105,8 @@ export function useCountdown(iso: string | null | undefined) {
   return { left, text, expired: left <= 0 };
 }
 
-/** Mashina turi tanlash (2×2) */
-export function ClassPicker({ value, onChange }: { value: CarClassKey; onChange: (c: CarClassKey) => void }) {
+/** Mashina turi tanlash. Tanlangan kartada — kiritilgan modelning rasmi (topilsa) */
+export function ClassPicker({ value, onChange, model }: { value: CarClassKey; onChange: (c: CarClassKey) => void; model?: string }) {
   const { settings } = useApp();
   return (
     <div className="grid grid-cols-2 gap-2.5">
@@ -119,13 +120,18 @@ export function ClassPicker({ value, onChange }: { value: CarClassKey; onChange:
               onChange(c.key);
             }}
             className={cx(
-              'tap relative flex flex-col items-start overflow-hidden rounded-[20px] p-3.5 text-left transition-colors',
+              'tap relative flex flex-col items-start overflow-hidden rounded-[20px] p-3.5 pt-3 text-left transition-colors',
               active ? 'bg-accent/10 ring-[1.5px] ring-accent' : 'bg-surface-2 hairline',
             )}
           >
-            <CarSilhouette kind={c.key} className={cx('h-7 w-auto', active ? 'text-accent' : 'text-muted')} />
-            <div className="mt-2.5 text-[15px] font-bold">{c.name}</div>
-            <div className="mt-0.5 line-clamp-1 text-[11.5px] text-faint">{c.hint}</div>
+            <CarPhoto
+              model={active && model && guessClass(model) === c.key ? model : null}
+              carClass={c.key}
+              eager
+              className={cx('h-[64px] w-full transition-opacity', !active && 'opacity-75')}
+            />
+            <div className="mt-2 text-[15px] font-bold">{c.name}</div>
+            <div className="mt-0.5 line-clamp-2 text-[11.5px] leading-snug text-faint">{c.hint}</div>
             {active && (
               <motion.div layoutId="cls-check" className="absolute right-2.5 top-2.5 grid size-5 place-items-center rounded-full accent-bg">
                 <Check className="size-3.5" strokeWidth={3} />

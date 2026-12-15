@@ -1,10 +1,10 @@
 // Xizmatlar, portfolio, sharhlar va mijozlar
-import type { CarClassKey, PortfolioItem, Review, Service } from '../shared/types';
+import type { PortfolioItem, Review, Service } from '../shared/types';
+import { CAR_CLASS_KEYS } from '../shared/cars';
 import { one, q, type Row } from './db';
 import { bad, bool, int, notFound, str } from './http';
 import { deleteImage } from './images';
 
-const CLASSES: CarClassKey[] = ['sedan', 'crossover', 'suv', 'minivan'];
 
 export function mapService(r: Row): Service {
   const p = r.prices || {};
@@ -18,8 +18,6 @@ export function mapService(r: Row): Service {
     prices: {
       sedan: Number(p.sedan || 0),
       crossover: Number(p.crossover || 0),
-      suv: Number(p.suv || 0),
-      minivan: Number(p.minivan || 0),
     },
     imageId: r.image_id || null,
     popular: !!r.popular,
@@ -38,7 +36,7 @@ function serviceFields(body: Record<string, unknown>) {
   if (!name) throw bad('Xizmat nomini kiriting');
   const pricesIn = (body.prices || {}) as Record<string, unknown>;
   const prices: Record<string, number> = {};
-  for (const c of CLASSES) prices[c] = Math.max(0, int(pricesIn[c]));
+  for (const c of CAR_CLASS_KEYS) prices[c] = Math.max(0, int(pricesIn[c]));
   const duration = int(body.durationMin, 60);
   if (duration < 10 || duration > 60 * 24 * 14) throw bad("Davomiylik 10 daqiqadan 14 kungacha bo'lishi kerak");
   return {

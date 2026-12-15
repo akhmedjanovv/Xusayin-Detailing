@@ -11,7 +11,7 @@ import {
 } from '@/components/shared';
 import { Badge, Button, Empty, IconButton, Skeleton, cx } from '@/components/ui/base';
 import { Field, Input, MoneyInput, PhoneInput, SwitchRow, Textarea } from '@/components/ui/form';
-import { CarSilhouette } from '@/components/ui/icons';
+import { CarPhoto } from '@/components/ui/car';
 import { PickButton } from '@/components/ui/media';
 import { Lightbox, Sheet, confirmDialog, toast } from '@/components/ui/overlay';
 import { api, errMsg, refresh, uploadImage, useApi } from '@/lib/client/api';
@@ -373,7 +373,7 @@ export function AdminBooking({ params }: { params: { id: number } }) {
       {/* Mashina va xizmatlar */}
       <div className="card mt-3 p-4">
         <div className="flex items-center gap-3 border-b border-line pb-3.5">
-          <CarSilhouette kind={b.carClass} className="h-6 w-14 text-accent" />
+          <CarPhoto model={b.carModel} carClass={b.carClass} className="h-9 w-[72px]" />
           <div className="min-w-0 flex-1">
             <div className="truncate text-[15px] font-bold">{b.carModel}</div>
             <div className="text-[12.5px] text-muted">
@@ -762,7 +762,7 @@ export function AdminNewBooking({ params }: { params: { date?: string } }) {
               </div>
             )}
           </Field>
-          <ClassPicker value={cls} onChange={setCls} />
+          <ClassPicker value={cls} onChange={setCls} model={model} />
           <Field label="Davlat raqami" hint="Ixtiyoriy">
             <Input value={plate} onChange={(e) => setPlate(e.target.value.toUpperCase().slice(0, 12))} placeholder="01 A 123 BC" />
           </Field>

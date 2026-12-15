@@ -26,7 +26,7 @@ Muhit o'zgaruvchisi o'zgartirilsa, u faqat **keyingi deploy**dan keyin kuchga ki
 
 Vercel tokeni Claude Code'ning `Xusayin-Detailing` bulut muhitida saqlangan (api.vercel.com uchun) va tarmoq proksisi orqali qo'shiladi: `VERCEL_TOKEN` o'rniga istalgan soxta qiymat bering (masalan `VERCEL_TOKEN=dummyproxyinjected0000000`), proksi uni haqiqiysiga almashtiradi. Tokenni hech qachon chatda so'ramang va faylga yozmang. `VERCEL_TELEMETRY_DISABLED=1` qo'ying.
 
-`Xusayin-Detailing` muhitida faqat `xusayin-detailing.vercel.app` ochiq (boshqa `*.vercel.app` manzillari tarmoq siyosati bilan yopiq): `/api/health` ni shu yerdan tekshirish mumkin. Production bazasiga sinov ma'lumotlarini yozmang — `npm test` faqat lokal server uchun.
+`Xusayin-Detailing` muhitida `xusayin-detailing.vercel.app` va Wikimedia (`commons.wikimedia.org`, `upload.wikimedia.org`, `en.wikipedia.org` — mashina rasmlari uchun) ochiq; boshqa `*.vercel.app` manzillari tarmoq siyosati bilan yopiq. `/api/health` ni shu yerdan tekshirish mumkin. Production bazasiga sinov ma'lumotlarini yozmang — `npm test` faqat lokal server uchun.
 
 - `vercel.json` da `"framework": "nextjs"` qat'iy belgilangan: CLI orqali yaratilgan loyihada preset «Other» bo'lib qoladi.
 - `.vercelignore` — lokal fayllar (`.data`, skrinshotlar va h.k.) Vercel'ga yuklanmaydi.
@@ -67,6 +67,8 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · m
 - Mijoz uchun vaqt cheklovlari (`minLeadMin`, `horizonDays`) xodimlarga qo'llanmaydi (`checkSlot(..., { staff: true })`).
 - `refresh()` (lib/client/api.ts) ma'lumotni tozalamasdan qayta yuklaydi — tozalash butun navigatsiyani qayta boshlab yuboradi.
 - Grafik ranglari `ACCENTS[..].chart` (to'q fonda tekshirilgan) → `--chart-1`.
+- **Mashina turlari faqat ikkita: `sedan`, `crossover`** (`CAR_CLASS_KEYS`). Kiruvchi turlar `normalizeClass()` (`lib/shared/cars.ts`) orqali: eski `suv`/`minivan` → `crossover`, noma'lumi rad etiladi. `mergeSettings` `carClasses` ni doim `DEFAULT_SETTINGS` dagi qiymatga keltiradi (nom/izohni tahrirlash oynasi yo'q; bazada eski 4 turli nusxa qolgan bo'lishi mumkin). `SCHEMA_VERSION = 5` eski yozuv, mashina va narxlarni ko'chirgan.
+- **Mashina rasmlari** — `public/cars/<slug>.webp` (480×240, fonsiz, hammasi oldi **chapga** qaragan, pastga tekislangan). `lib/shared/carPhotoIndex.ts` (model → fayl, `CLASS_PHOTO`: noma'lum model uchun tur rasmi) va `lib/shared/carPhotoCredits.ts` (muallif/litsenziya) **avtomatik yaratiladi** — qo'lda tahrirlamang: manba `scripts/car-photos/photos.json`, generator `scripts/car-photos/build.py` (Python + `rembg`, `scipy`, `pillow`; Wikimedia Commons'dan `thumb.php` orqali yuklaydi — Commons API tez-tez 429 beradi, sekin so'rang). Klientda `CarPhoto` (`components/ui/car.tsx`) → `carPhotoSrc(model, class)`; rasm yuklanmasa siluet. Model qidiruvi `findModel` (lotin/kirill sinonimlari `ALIASES`). Yangi model: `MODELS` (+kerak bo'lsa `ALIASES`) ga qo'shing, `photos.json` ga yozuv (fayl, muallif, litsenziya, `source`, `flip`, `matting`), `build.py` ni ishga tushiring va mashina chapga qaraganini ko'zdan kechiring. Fotolar CC BY/BY-SA: **«Rasmlar manbalari» ekrani (`photo-credits`, Profil pastida) majburiy** — olib tashlamang, yangi rasmning muallifini ham yozing.
 
 ## Lokal ishga tushirish va sinov
 

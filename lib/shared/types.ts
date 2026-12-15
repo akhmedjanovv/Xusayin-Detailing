@@ -1,6 +1,6 @@
 // Ilova bo'ylab umumiy turlar (server va mijoz uchun)
 
-export type CarClassKey = 'sedan' | 'crossover' | 'suv' | 'minivan';
+export type CarClassKey = 'sedan' | 'crossover';
 export type Prices = Record<CarClassKey, number>;
 
 export type Role = 'client' | 'master' | 'admin' | 'owner';

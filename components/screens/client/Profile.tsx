@@ -6,7 +6,8 @@ import { Page, useNav } from '@/components/nav';
 import { handleOf, igLink, tgLink } from '@/components/shared';
 import { Avatar, Badge, Button, Group, Row } from '@/components/ui/base';
 import { Field, PhoneInput } from '@/components/ui/form';
-import { CarSilhouette, InstagramIcon, TelegramIcon } from '@/components/ui/icons';
+import { InstagramIcon, TelegramIcon } from '@/components/ui/icons';
+import { CarPhoto } from '@/components/ui/car';
 import { Sheet, confirmDialog, toast } from '@/components/ui/overlay';
 import { api, errMsg } from '@/lib/client/api';
 import { callPhone, haptic, inTelegram, openLink, requestContact, requestWriteAccess, supports } from '@/lib/client/tg';
@@ -103,7 +104,7 @@ export default function ProfileScreen() {
               {app.data.cars.map((c) => (
                 <Row
                   key={c.id}
-                  icon={<CarSilhouette kind={c.carClass} className="h-4 w-8" />}
+                  media={<CarPhoto model={c.model} carClass={c.carClass} className="h-9 w-[72px]" />}
                   title={c.model}
                   subtitle={`${app.settings.carClasses.find((k) => k.key === c.carClass)?.name || ''}${c.plate ? ` · ${c.plate}` : ''}`}
                   right={
@@ -140,7 +141,12 @@ export default function ProfileScreen() {
           </div>
         )}
 
-        <div className="pt-2 text-center text-[12px] text-faint">ID: {me.id}</div>
+        <div className="pt-2 text-center text-[12px] text-faint">
+          ID: {me.id} ·{' '}
+          <button onClick={() => nav.push('photo-credits', {})} className="tap font-semibold underline decoration-dotted underline-offset-2">
+            Rasmlar manbalari
+          </button>
+        </div>
       </div>
 
       <Sheet
