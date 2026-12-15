@@ -31,6 +31,7 @@ const adminBookings = () => import('./admin/Bookings');
 const adminCatalog = () => import('./admin/Catalog');
 const adminPeople = () => import('./admin/People');
 const adminSettings = () => import('./admin/Settings');
+const adminFinance = () => import('./admin/Finance');
 
 export const SCREENS: Record<string, Screen> = {
   tabs: Tabs as Screen,
@@ -57,4 +58,6 @@ export const SCREENS: Record<string, Screen> = {
   'a-settings': lazy(() => adminSettings().then((m) => m.AdminSettings)),
   'a-settings-section': lazy(() => adminSettings().then((m) => m.AdminSettingsSection)),
   'a-stats': lazy(() => import('./admin/Stats').then((m) => m.AdminStats)),
+  'a-finance': lazy(() => adminFinance().then((m) => m.AdminFinance)),
+  'a-finance-cats': lazy(() => adminFinance().then((m) => m.AdminFinanceCategories)),
 };

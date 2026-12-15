@@ -21,6 +21,9 @@ import { botInfo, checkWebhookSecret, createInvite, ensureBotSetup, handleUpdate
 import { notifyClient, sendPhotoReport } from './notify';
 import { cancelBroadcast, createBroadcast, listBroadcasts, recipientsCount, stepBroadcast, testBroadcast } from './broadcast';
 import { dashboard, getStats } from './stats';
+import {
+  createFinCategory, createFinEntry, deleteFinCategory, deleteFinEntry, financeReport, listFinCategories, updateFinCategory, updateFinEntry,
+} from './finance';
 import { runDaily } from './cron';
 import { hasBot } from './telegram';
 import { esc } from './http';
@@ -374,6 +377,18 @@ add('GET', '/admin/clients/bookings', 'admin', async ({ url }) => {
 add('GET', '/admin/stats', 'admin', async ({ url }) =>
   getStats(url.searchParams.get('from') || '', url.searchParams.get('to') || ''),
 );
+
+// Kirim-chiqim — faqat studiya egasi uchun
+add('GET', '/admin/finance', 'owner', async ({ url }) =>
+  financeReport(url.searchParams.get('unit') || 'month', url.searchParams.get('at') || ''),
+);
+add('GET', '/admin/finance/categories', 'owner', async () => ({ items: await listFinCategories() }));
+add('POST', '/admin/finance/categories', 'owner', async ({ req }) => createFinCategory(await readJson(req)));
+add('PATCH', '/admin/finance/categories/:id', 'owner', async (c) => updateFinCategory(id(c), await readJson(c.req)));
+add('DELETE', '/admin/finance/categories/:id', 'owner', async (c) => deleteFinCategory(id(c)));
+add('POST', '/admin/finance/entries', 'owner', async ({ req, auth }) => createFinEntry(auth, await readJson(req)));
+add('PATCH', '/admin/finance/entries/:id', 'owner', async (c) => updateFinEntry(id(c), await readJson(c.req)));
+add('DELETE', '/admin/finance/entries/:id', 'owner', async (c) => deleteFinEntry(id(c)));
 
 add('GET', '/admin/broadcasts', 'admin', async () => ({ items: await listBroadcasts(), recipients: await recipientsCount() }));
 add('POST', '/admin/broadcasts', 'admin', async ({ req, auth }) => createBroadcast(auth, await readJson(req)));

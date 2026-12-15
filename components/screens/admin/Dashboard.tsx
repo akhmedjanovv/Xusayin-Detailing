@@ -2,7 +2,7 @@
 import { motion } from 'motion/react';
 import {
   CalendarDays, CalendarPlus, ChartColumn, ChevronRight, Circle, CircleCheck, Hourglass, Images, Megaphone, MessageSquareQuote, ReceiptText,
-  RefreshCw, Settings, Tags, Undo2, UserCog, Users, type LucideIcon,
+  RefreshCw, Settings, Tags, Undo2, UserCog, Users, Wallet, type LucideIcon,
 } from 'lucide-react';
 import { ROLE_LABEL, useApp } from '@/components/ctx';
 import { Page, useNav } from '@/components/nav';
@@ -42,10 +42,11 @@ export default function AdminHome() {
     { key: 'reviews', label: 'Sharhlar', icon: MessageSquareQuote, screen: 'a-reviews', admin: true },
     { key: 'broadcast', label: 'Xabar yuborish', icon: Megaphone, screen: 'a-broadcast', admin: true },
     { key: 'stats', label: 'Statistika', icon: ChartColumn, screen: 'a-stats', admin: true },
+    { key: 'finance', label: 'Kirim-chiqim', icon: Wallet, screen: 'a-finance', owner: true },
     { key: 'staff', label: 'Xodimlar', icon: UserCog, screen: 'a-staff', admin: true },
     { key: 'settings', label: 'Sozlamalar', icon: Settings, screen: 'a-settings', admin: true },
   ];
-  const visible = tiles.filter((t) => !t.admin || app.isAdmin);
+  const visible = tiles.filter((t) => (!t.admin || app.isAdmin) && (!t.owner || app.isOwner));
 
   return (
     <Page

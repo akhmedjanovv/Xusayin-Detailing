@@ -131,3 +131,30 @@ export async function seedIfEmpty(q: Querier) {
   }
   await q.query(`INSERT INTO meta (key, value) VALUES ('seeded', 'true'::jsonb) ON CONFLICT (key) DO NOTHING`);
 }
+
+/** Kirim-chiqim uchun boshlang'ich bo'limlar (bir marta; keyin egasi o'zgartiradi) */
+export const FIN_DEFAULT_CATEGORIES: { kind: 'expense' | 'income'; name: string; icon: string }[] = [
+  { kind: 'expense', name: 'Materiallar', icon: 'package' },
+  { kind: 'expense', name: 'Ish haqi', icon: 'users' },
+  { kind: 'expense', name: 'Ijara', icon: 'building' },
+  { kind: 'expense', name: 'Kommunal', icon: 'zap' },
+  { kind: 'expense', name: 'Jihozlar', icon: 'wrench' },
+  { kind: 'expense', name: 'Reklama', icon: 'megaphone' },
+  { kind: 'expense', name: 'Soliq', icon: 'landmark' },
+  { kind: 'expense', name: 'Boshqa', icon: 'ellipsis' },
+  { kind: 'income', name: 'Mahsulot sotuvi', icon: 'cart' },
+  { kind: 'income', name: 'Boshqa kirim', icon: 'wallet' },
+];
+
+export async function seedFinance(q: Querier) {
+  const done = await q.query(`SELECT 1 FROM meta WHERE key = 'fin_seeded'`);
+  if (done.length) return;
+  const cnt = await q.query<{ c: number }>(`SELECT count(*)::int AS c FROM fin_categories`);
+  if (!cnt[0] || cnt[0].c === 0) {
+    let sort = 0;
+    for (const c of FIN_DEFAULT_CATEGORIES) {
+      await q.query(`INSERT INTO fin_categories (kind, name, icon, sort) VALUES ($1, $2, $3, $4)`, [c.kind, c.name, c.icon, sort++]);
+    }
+  }
+  await q.query(`INSERT INTO meta (key, value) VALUES ('fin_seeded', 'true'::jsonb) ON CONFLICT (key) DO NOTHING`);
+}

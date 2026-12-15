@@ -103,7 +103,7 @@ Zakalat o'chirilgan bo'lsa, botda **«Tasdiqlash»** va **«Bekor qilish»** tug
 
 1. **Boshqaruv** → **Xodimlar** → **«Xodim taklif qilish»**.
 2. Rolni tanlang:
-   - **Administrator** — yozuvlar, to'lovlar, xizmatlar, sozlamalar (kartani o'zgartira olmaydi).
+   - **Administrator** — yozuvlar, to'lovlar, xizmatlar, sozlamalar (kartani o'zgartira olmaydi, «Kirim-chiqim»ni ko'rmaydi).
    - **Usta** — kunlik jadval, ishni boshlash/yakunlash, foto-hisobot.
 3. Chiqqan havolani xodimga Telegram orqali yuboring.
 4. Xodim havolani ochib, **Start** ni bossa — jamoaga qo'shiladi. Sizga xabar keladi.
@@ -139,6 +139,44 @@ O'zgartirgandan keyin pastdagi **«Saqlash»** tugmasini bosing.
 ## 7-qism. Statistika
 
 **Boshqaruv** → **Statistika**: tushum, bajarilgan ishlar, o'rtacha chek, yangi mijozlar, bekor qilinganlar, kunlik grafik, eng ko'p daromad keltirgan xizmatlar. Yuqorida davrni tanlang: 7 kun, 30 kun, shu oy yoki 90 kun.
+
+---
+
+## 8-qism. Kirim-chiqim (foyda hisobi)
+
+**Boshqaruv** → **Kirim-chiqim**. Bu bo'limni faqat siz (egasi) ko'rasiz — administrator va ustalar ko'rmaydi.
+
+### Kirim o'zi yoziladi
+
+- **Xizmatlar** — yozuv **«Bajarildi»** bo'lishi bilan uning summasi kirimga tushadi (ish kuni bo'yicha).
+- **Ushlab qolingan zakalat** — mijoz kelmasa yoki zakalat qaytarilmasdan bekor qilinsa, zakalat ham kirim bo'ladi.
+- Boshqa pul tushgan bo'lsa (masalan, avtokosmetika sotdingiz) — uni qo'lda qo'shasiz (pastda).
+
+### Chiqim qo'shish
+
+1. Pastdagi **«Chiqim qo'shish»** tugmasini bosing.
+2. Summani yozing.
+3. Bo'limni tanlang: **Materiallar**, **Ish haqi**, **Ijara**, **Kommunal**, **Jihozlar**, **Reklama**, **Soliq** yoki **Boshqa**.
+4. Sanani tanlang (**Bugun**, **Kecha** yoki **Boshqa kun**), xohlasangiz izoh yozing (masalan: «3M pasta, 2 dona»).
+5. **Saqlash** ni bosing.
+
+Qo'lda kirim qo'shish ham shu yerda: oynaning tepasida **Kirim** ni tanlang.
+Xato yozdingizmi? **Amaliyotlar** ro'yxatida o'sha qatorni bosing — summani, bo'limni yoki sanani o'zgartirasiz yoki 🗑 bilan o'chirasiz.
+
+### Bo'limlar
+
+Sarlavha yonidagi o'ng yuqori tugma → **Bo'limlar**: yangi bo'lim qo'shish (nomi va belgisi), nomini o'zgartirish yoki o'chirish. O'chirilgan bo'limning eski chiqimlari hisobotda saqlanib qoladi.
+
+### Hisobotda nimalar bor
+
+- **Sof foyda** = kirim − chiqim. O'tgan oyning (yilning) xuddi shu kunlari bilan solishtirib, o'sish yoki kamayishni ko'rsatadi.
+- **Umumiy hisob** — ilova ishlay boshlaganidan beri jami kirim, chiqim va foyda.
+- **Grafik** — har kuni (yoki har oyi) qancha kirim (yashil, yuqoriga) va chiqim (to'q sariq, pastga) bo'lgani. Ustunni bosing — aniq summalar chiqadi. **Jadval** tugmasi — shu raqamlar jadval ko'rinishida.
+- **Chiqimlar bo'limlar bo'yicha** — pul eng ko'p nimaga ketayotgani. Qatorni bosing — aniq summa va ulushi.
+- **Kirim manbalari** — xizmatlar, zakalatlar va boshqa kirimlar.
+- **Amaliyotlar** — barcha kirim va chiqimlar kunma-kun. Xizmat qatorini bossangiz — o'sha yozuv ochiladi.
+
+Tepada **Oy** yoki **Yil** ni tanlang, ‹ › bilan oldingi davrlarga o'ting. Davr nomini bossangiz — joriy oy (yoki yil)ga qaytadi.
 
 ---
 

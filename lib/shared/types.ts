@@ -208,3 +208,56 @@ export interface DayAvailability {
   closed: boolean;
   slots: { time: string; endAt: string }[];
 }
+
+// ---------- Kirim-chiqim ----------
+
+export type FinKind = 'income' | 'expense';
+
+export interface FinCategory {
+  id: number;
+  kind: FinKind;
+  name: string;
+  icon: string;
+  sort: number;
+  archived: boolean;
+  count: number;
+}
+
+/** Ro'yxatdagi bitta amaliyot: qo'lda kiritilgan yoki xizmatdan avtomatik */
+export interface FinRow {
+  key: string;
+  source: 'entry' | 'service' | 'deposit';
+  kind: FinKind;
+  amount: number;
+  day: string;
+  at: string;
+  title: string;
+  subtitle: string;
+  icon: string;
+  entryId?: number;
+  categoryId?: number | null;
+  note?: string;
+  bookingId?: number;
+}
+
+export interface FinTotals {
+  income: number;
+  expense: number;
+  net: number;
+}
+
+export interface FinReport {
+  unit: 'month' | 'year';
+  at: string;
+  from: string;
+  to: string;
+  compare: { from: string; to: string; partial: boolean };
+  totals: FinTotals & { services: number; servicesCount: number; deposits: number; other: number };
+  prev: FinTotals;
+  allTime: FinTotals;
+  buckets: { key: string; income: number; expense: number }[];
+  expenseByCategory: { id: number | null; name: string; icon: string; amount: number; count: number }[];
+  incomeBySource: { key: string; name: string; icon: string; amount: number; count: number }[];
+  rows: FinRow[];
+  truncated: boolean;
+}

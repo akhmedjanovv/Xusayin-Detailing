@@ -52,7 +52,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · m
 ## Tuzilma
 
 - `app/api/[...path]/route.ts` → `lib/server/api.ts` — barcha API yo'llari bitta jadvalda (`add(method, path, level, handler)`), daraja: `none | user | master | admin | owner`.
-- `lib/server/` — `auth` (initData HMAC, rollar), `bookings` (yozuv, zakalat, ko'chirish, bekor qilish, admin amallari), `notify` (bot xabarlari), `bot` (webhook, buyruqlar, taklif havolalari, `ensureBotSetup`), `cron` (kunlik eslatmalar), `stats`, `broadcast`, `images` (rasmlar bazada, `/api/img/:id`; chek/hisobot rasmlari imzoli `?s=`).
+- `lib/server/` — `auth` (initData HMAC, rollar), `bookings` (yozuv, zakalat, ko'chirish, bekor qilish, admin amallari), `notify` (bot xabarlari), `bot` (webhook, buyruqlar, taklif havolalari, `ensureBotSetup`), `cron` (kunlik eslatmalar), `stats`, `finance` (kirim-chiqim hisoboti), `broadcast`, `images` (rasmlar bazada, `/api/img/:id`; chek/hisobot rasmlari imzoli `?s=`).
 - `lib/shared/` — server va klient uchun umumiy: turlar, vaqt (Toshkent, UTC+5), pul formati, telefon, jadval/slot hisoblash, bekor qilish qoidasi (`policy.ts`: `cancelInfo`, `depositActive`, `depositBounds`).
 - `components/nav.tsx` — ekranlar steki (Telegram BackButton/MainButton bilan bog'langan), `Page`.
 - `components/screens/client/*` — mijoz ekranlari; `components/screens/admin/*` — admin panel (lazy).
@@ -63,6 +63,7 @@ Next.js 16 (App Router, Turbopack) · React 19 · TypeScript · Tailwind v4 · m
 - Barcha foydalanuvchi matnlari **o'zbekcha (lotin)**. Apostrof — oddiy ASCII `'`, qo'sh tirnoq ichida: `"Yo'q"`. Tipografik ‘ ’ ishlatmang.
 - Zakalat faqat `depositActive(settings)` bo'lsa so'raladi (yoqilgan **va** karta raqami kiritilgan). Zakalat o'chirilsa, to'lov kutayotgan yozuvlar `pending` ga o'tadi (`releaseUnpaidHolds`).
 - Karta rekvizitlarini faqat `owner` o'zgartiradi (server tomonida tekshiriladi).
+- **Kirim-chiqim** (`lib/server/finance.ts`, `components/screens/admin/Finance.tsx`, API `/admin/finance*`) — faqat `owner`. Kirim avtomatik: `done` yozuvlarning `total`i (`start_at` kuni bo'yicha, Statistika bilan bir xil asos) + ushlab qolingan zakalat (`deposit_status = 'kept'`, `status <> 'done'`); qo'lda — `fin_entries` (chiqim va boshqa kirim, bo'limlari `fin_categories`). Ishlatilgan bo'lim o'chirilmaydi, arxivlanadi. Jadvallar `SCHEMA_VERSION = 4` da qo'shilgan; standart bo'limlar `seedFinance` (meta `fin_seeded`) bilan bir marta yoziladi. Grafik ranglari: kirim `#00a888`, chiqim `#e76624` (to'q fonda CVD tekshiruvidan o'tgan).
 - Mijoz uchun vaqt cheklovlari (`minLeadMin`, `horizonDays`) xodimlarga qo'llanmaydi (`checkSlot(..., { staff: true })`).
 - `refresh()` (lib/client/api.ts) ma'lumotni tozalamasdan qayta yuklaydi — tozalash butun navigatsiyani qayta boshlab yuboradi.
 - Grafik ranglari `ACCENTS[..].chart` (to'q fonda tekshirilgan) → `--chart-1`.

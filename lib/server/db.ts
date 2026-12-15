@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SCHEMA, SCHEMA_VERSION } from './schema.js';
-import { seedIfEmpty } from './seed';
+import { seedFinance, seedIfEmpty } from './seed';
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 export type Row = Record<string, any>;
@@ -134,6 +134,7 @@ async function migrate(d: Driver) {
       [JSON.stringify(SCHEMA_VERSION)],
     );
     await seedIfEmpty(q);
+    await seedFinance(q);
   });
 }
 

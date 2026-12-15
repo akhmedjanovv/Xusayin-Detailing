@@ -371,5 +371,132 @@ console.log('\n13) Public');
   ok(r.status === 200, 'phone saved');
 }
 
+console.log('\n14) Kirim-chiqim (finance)');
+{
+  const sum = (a, k) => a.reduce((s, x) => s + x[k], 0);
+  const tzDay = (ms) => new Date(ms + 5 * 3600e3).toISOString().slice(0, 10);
+  const today = tzDay(Date.now());
+  const month = today.slice(0, 7);
+  const report = (q = '') => call('GET', `/admin/finance?unit=month&at=${month}${q}`, { as: OWNER });
+
+  // Faqat egasi
+  r = await call('GET', '/admin/finance', { as: CLIENT });
+  ok(r.status === 403, 'client → 403', r.status);
+  r = await call('GET', '/admin/finance', { as: 2002 });
+  ok(r.status === 403, 'master → 403', r.status);
+  r = await call('POST', '/admin/staff/invite', { as: OWNER, body: { role: 'admin' } });
+  const code = r.data.link?.split('start=')[1];
+  if (code) {
+    const secret = crypto.createHash('sha256').update(`webhook:${TOKEN}`).digest('hex').slice(0, 48);
+    await fetch(BASE + '/telegram/webhook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'X-Telegram-Bot-Api-Secret-Token': secret },
+      body: JSON.stringify({ update_id: 4, message: { message_id: 2, from: { id: 2003, first_name: 'Admin' }, chat: { id: 2003, type: 'private' }, date: 1, text: `/start ${code}` } }),
+    });
+  }
+  r = await call('GET', '/bootstrap', { as: 2003 });
+  ok(r.data.me?.role === 'admin', 'invite accepted → admin', r.data.me);
+  r = await call('GET', '/admin/finance', { as: 2003 });
+  ok(r.status === 403, 'admin → 403 (faqat egasi)', r.status);
+  r = await call('POST', '/admin/finance/entries', { as: 2003, body: { kind: 'expense', categoryId: 1, amount: 1000 } });
+  ok(r.status === 403, 'admin cannot add entry', r.status);
+  r = await call('GET', '/admin/finance', {});
+  ok(r.status === 401, 'no auth → 401', r.status);
+
+  // Bo'limlar
+  r = await call('GET', '/admin/finance/categories', { as: OWNER });
+  const cats = r.data.items || [];
+  ok(r.status === 200 && cats.filter((c) => c.kind === 'expense').length >= 5 && cats.some((c) => c.kind === 'income'), `default categories (${cats.length})`);
+  const mat = cats.find((c) => c.kind === 'expense');
+  const inc = cats.find((c) => c.kind === 'income');
+  r = await call('POST', '/admin/finance/categories', { as: OWNER, body: { kind: 'expense', name: '  Benzin ', icon: 'fuel' } });
+  ok(r.status === 200 && r.data.name === 'Benzin' && r.data.icon === 'fuel', 'category created (trimmed)', r.data);
+  const fuel = r.data;
+  r = await call('POST', '/admin/finance/categories', { as: OWNER, body: { kind: 'expense', name: 'benzin' } });
+  ok(r.status === 409, 'duplicate name → 409', r.data);
+  r = await call('POST', '/admin/finance/categories', { as: OWNER, body: { kind: 'expense', name: '   ' } });
+  ok(r.status === 400, 'empty name → 400', r.data);
+  r = await call('PATCH', `/admin/finance/categories/${fuel.id}`, { as: OWNER, body: { name: "Yoqilg'i", icon: 'fuel' } });
+  ok(r.status === 200 && r.data.name === "Yoqilg'i", 'category renamed', r.data);
+
+  // Amaliyotlar va tekshiruvlar
+  const bad = [
+    [{ kind: 'expense', categoryId: mat.id, amount: 0 }, 'amount 0'],
+    [{ kind: 'expense', categoryId: mat.id, amount: 1000, day: '2999-01-01' }, 'future day'],
+    [{ kind: 'expense', categoryId: mat.id, amount: 1000, day: '2026-02-31' }, 'impossible day'],
+    [{ kind: 'expense', amount: 1000 }, 'no category'],
+    [{ kind: 'income', categoryId: mat.id, amount: 1000 }, 'kind mismatch'],
+    [{ kind: 'expense', categoryId: 999999, amount: 1000 }, 'unknown category'],
+  ];
+  for (const [body, label] of bad) {
+    r = await call('POST', '/admin/finance/entries', { as: OWNER, body });
+    ok(r.status === 400 && r.data.error, `${label} → 400 (${r.data.error})`, r.data);
+  }
+  r = await report();
+  ok(r.status === 200, 'report before entries', r.data);
+  const before = r.data;
+  r = await call('POST', '/admin/finance/entries', { as: OWNER, body: { kind: 'expense', categoryId: fuel.id, amount: 250000, day: today, note: 'AI-92' } });
+  ok(r.status === 200 && r.data.id, 'expense 1 added', r.data);
+  const e1 = r.data.id;
+  r = await call('POST', '/admin/finance/entries', { as: OWNER, body: { kind: 'expense', categoryId: mat.id, amount: 1000000 } });
+  ok(r.status === 200 && r.data.id, 'expense 2 added (day defaults to today)', r.data);
+  r = await call('POST', '/admin/finance/entries', { as: OWNER, body: { kind: 'income', categoryId: inc.id, amount: 300000, day: today, note: 'Avtoshampun' } });
+  ok(r.status === 200 && r.data.id, 'other income added', r.data);
+
+  r = await report();
+  const f = r.data;
+  ok(r.status === 200 && f.unit === 'month' && f.at === month, `month report (${f.at})`, f);
+  const t = f.totals;
+  ok(t.expense === before.totals.expense + 1250000, `expense total (${t.expense})`, t);
+  ok(t.other === before.totals.other + 300000, `other income (${t.other})`, t);
+  ok(t.income === t.services + t.deposits + t.other, 'income = services + deposits + other', t);
+  ok(t.net === t.income - t.expense, 'net = income - expense', t);
+  const doneMonth = tzDay(Date.parse(b1.startAt)).slice(0, 7);
+  ok(t.services === (doneMonth === month ? b1.total : 0), `service income auto from done booking (${t.services})`, { doneMonth, total: b1.total });
+  ok(t.servicesCount === (doneMonth === month ? 1 : 0), `services count (${t.servicesCount})`);
+  ok(sum(f.buckets, 'income') === t.income && sum(f.buckets, 'expense') === t.expense, 'buckets add up to totals');
+  ok(f.buckets.length >= 28 && f.buckets.length <= 31, `daily buckets (${f.buckets.length})`);
+  const fuelRow = f.expenseByCategory.find((c) => c.id === fuel.id);
+  ok(fuelRow && fuelRow.amount === 250000 && fuelRow.name === "Yoqilg'i", 'expense by category', f.expenseByCategory);
+  ok(sum(f.expenseByCategory, 'amount') === t.expense, 'categories add up to expense');
+  ok(sum(f.incomeBySource, 'amount') === t.income, 'income sources add up to income', f.incomeBySource);
+  ok(f.rows.some((x) => x.source === 'entry' && x.entryId === e1 && x.amount === 250000), 'entry row listed');
+  if (doneMonth === month) ok(f.rows.some((x) => x.source === 'service' && x.bookingId === b1.id && x.amount === b1.total), 'service row listed');
+  ok(f.allTime.income >= t.income && f.allTime.expense >= t.expense, 'all-time totals', f.allTime);
+
+  r = await call('GET', `/admin/finance?unit=year&at=${month.slice(0, 4)}`, { as: OWNER });
+  ok(r.status === 200 && r.data.buckets.length === 12 && r.data.totals.expense >= t.expense, 'year report', r.data.totals);
+  r = await call('GET', '/admin/finance?unit=month&at=garbage', { as: OWNER });
+  ok(r.status === 200 && r.data.at === month, 'bad period → current month', r.data.at);
+
+  // Tahrirlash va o'chirish
+  r = await call('PATCH', `/admin/finance/entries/${e1}`, { as: OWNER, body: { kind: 'expense', categoryId: fuel.id, amount: 400000, day: today, note: 'AI-95' } });
+  ok(r.status === 200, 'entry updated', r.data);
+  r = await report();
+  ok(r.data.totals.expense === t.expense + 150000, `expense after edit (${r.data.totals.expense})`);
+  r = await call('DELETE', `/admin/finance/categories/${fuel.id}`, { as: OWNER });
+  ok(r.status === 200 && r.data.archived === true, 'used category → archived', r.data);
+  r = await call('GET', '/admin/finance/categories', { as: OWNER });
+  ok(!r.data.items.some((c) => c.id === fuel.id), 'archived category hidden from list');
+  r = await call('POST', '/admin/finance/entries', { as: OWNER, body: { kind: 'expense', categoryId: fuel.id, amount: 1000 } });
+  ok(r.status === 400, 'archived category not selectable', r.data);
+  r = await call('PATCH', `/admin/finance/entries/${e1}`, { as: OWNER, body: { kind: 'expense', categoryId: fuel.id, amount: 400000, day: today, note: 'eski' } });
+  ok(r.status === 200, 'old entry with archived category still editable', r.data);
+  r = await report();
+  ok(r.data.expenseByCategory.some((c) => c.id === fuel.id && c.amount === 400000), 'archived category stays in report');
+  r = await call('POST', '/admin/finance/categories', { as: OWNER, body: { kind: 'expense', name: "yoqilg'i", icon: 'fuel' } });
+  ok(r.status === 200 && r.data.id === fuel.id && !r.data.archived, 'same name again → archived category restored', r.data);
+  r = await call('DELETE', `/admin/finance/entries/${e1}`, { as: OWNER });
+  ok(r.status === 200, 'entry deleted', r.data);
+  r = await call('DELETE', `/admin/finance/entries/${e1}`, { as: OWNER });
+  ok(r.status === 404, 'deleted twice → 404', r.status);
+  r = await report();
+  ok(r.data.totals.expense === t.expense - 250000, `expense after delete (${r.data.totals.expense})`);
+  r = await call('POST', '/admin/finance/categories', { as: OWNER, body: { kind: 'income', name: "Sovg'a sertifikati", icon: 'gift' } });
+  ok(r.status === 200, 'income category created', r.data);
+  r = await call('DELETE', `/admin/finance/categories/${r.data.id}`, { as: OWNER });
+  ok(r.status === 200 && r.data.archived === false, 'unused category → deleted', r.data);
+}
+
 console.log(fails ? `\n✗ ${fails} FAILED` : '\n✓ ALL PASSED');
 process.exit(fails ? 1 : 0);
